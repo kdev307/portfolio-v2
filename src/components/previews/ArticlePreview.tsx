@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { Article } from "@/data/articles";
 import { CursorCard } from "@/components/ui/CursorCard";
 import { LinkedInIcon, MediumIcon } from "@/components/ui/BrandIcons";
+import { Pill } from "@/components/ui/Pill";
 
 const OUTLINE_LENGTH = 5;
 
@@ -76,12 +77,9 @@ export function ArticleFeature({ article }: { article: Article }) {
           <p className="mt-4 leading-relaxed text-muted">{article.summary}</p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {article.tags.map((tag) => (
-              <li
-                key={tag}
-                className="rounded-md border border-border bg-bg/60 px-2.5 py-1 font-mono text-[11px] text-muted"
-              >
+              <Pill key={tag} as="li">
                 {formatTag(tag)}
-              </li>
+              </Pill>
             ))}
           </ul>
           <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-8">

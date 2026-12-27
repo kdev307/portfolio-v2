@@ -4,16 +4,12 @@ import { Plus, ArrowUpRight, Github, ExternalLink } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { Reveal } from "@/components/layout/Reveal";
 import { ease } from "@/lib/motion";
+import { Pill } from "@/components/ui/Pill";
 
 const accentText: Record<string, string> = {
     blue: "text-accent",
     green: "text-accent",
     orange: "text-accent",
-};
-const accentBorder: Record<string, string> = {
-    blue: "border-accent/30",
-    green: "border-accent/30",
-    orange: "border-accent/30",
 };
 const accentGlow: Record<string, string> = {
     blue: "from-accent/[0.07]",
@@ -40,11 +36,9 @@ export function CaseStudy({
 
             <Reveal>
                 <div className="flex flex-wrap items-center gap-3">
-                    <span
-                        className={`inline-flex items-center rounded-full border ${accentBorder[project.accent]} px-3 py-1 font-mono text-xs ${accentText[project.accent]}`}
-                    >
+                    <Pill variant="accent" size="md" shape="round">
                         {project.kind}
-                    </span>
+                    </Pill>
                     <span className="font-mono text-xs text-muted">
                         {project.year}
                     </span>
@@ -224,12 +218,7 @@ export function CaseStudy({
                         <h4 className="section-label mb-3">Tech Stack</h4>
                         <div className="flex flex-wrap gap-2">
                             {project.stack.map((s) => (
-                                <span
-                                    key={s}
-                                    className="rounded-md border border-border bg-surface/50 px-2.5 py-1 font-mono text-xs text-muted"
-                                >
-                                    {s}
-                                </span>
+                                <Pill key={s}>{s}</Pill>
                             ))}
                         </div>
                     </div>

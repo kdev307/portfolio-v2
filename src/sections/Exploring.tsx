@@ -1,13 +1,14 @@
 import { Section } from "@/components/layout/Section";
 import { Reveal } from "@/components/layout/Reveal";
 import { exploring } from "@/data/exploring";
+import { Pill } from "@/components/ui/Pill";
 
 // Monochrome + lime: intensity encodes stage, not hue.
-const stageColor: Record<string, string> = {
-    Now: "text-accent border-accent/40 bg-accent/[0.06]",
-    Next: "text-text border-border bg-white/[0.04]",
-    Curious: "text-muted border-border bg-transparent",
-};
+const stageVariant = {
+    Now: "accent",
+    Next: "neutral",
+    Curious: "muted",
+} as const;
 const dotColor: Record<string, string> = {
     Now: "bg-accent",
     Next: "bg-text",
@@ -49,11 +50,14 @@ export function Exploring() {
                                         <h3 className="text-lg font-medium text-text">
                                             {item.title}
                                         </h3>
-                                        <span
-                                            className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wide ${stageColor[item.stage]}`}
+                                        <Pill
+                                            variant={stageVariant[item.stage]}
+                                            size="label"
+                                            shape="round"
+                                            className="shrink-0"
                                         >
                                             {item.stage}
-                                        </span>
+                                        </Pill>
                                     </div>
 
                                     {/* hover / focus expand via grid-rows */}

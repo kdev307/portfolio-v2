@@ -6,6 +6,7 @@ import { PageBackdrop } from "@/components/graphics/PageBackdrop";
 import { ShimmerReveal } from "@/components/ui/ShimmerReveal";
 import { NoteDetailSkeleton } from "@/components/ui/Skeleton";
 import { fadeUp } from "@/lib/motion";
+import { Pill } from "@/components/ui/Pill";
 
 export function NoteDetail() {
   const { id } = useParams();
@@ -37,9 +38,9 @@ export function NoteDetail() {
         className="mt-10"
       >
         <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-full border border-accent/30 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-accent">
+          <Pill variant="accent" size="label" shape="round">
             {note.category}
-          </span>
+          </Pill>
           <span className="font-mono text-xs text-muted">
             {note.readingTime} read
           </span>

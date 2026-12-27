@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { experience } from "@/data/profile";
 import { fadeUp, viewportOnce } from "@/lib/motion";
+import { Pill } from "@/components/ui/Pill";
 
 export function Experience() {
     return (
@@ -37,9 +38,9 @@ export function Experience() {
 
                         {/* period */}
                         <div className="md:pr-8 md:text-right">
-                            <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/5 px-3 py-1 font-mono text-xs text-accent">
+                            <Pill variant="accent" size="md" shape="round">
                                 {job.period}
-                            </span>
+                            </Pill>
                         </div>
 
                         {/* body */}
@@ -80,12 +81,7 @@ export function Experience() {
 
                             <div className="mt-6 flex flex-wrap gap-2">
                                 {job.stack.map((s) => (
-                                    <span
-                                        key={s}
-                                        className="rounded-md border border-border bg-surface/50 px-2.5 py-1 font-mono text-xs text-muted"
-                                    >
-                                        {s}
-                                    </span>
+                                    <Pill key={s}>{s}</Pill>
                                 ))}
                             </div>
                         </div>

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/projects";
+import { Pill } from "@/components/ui/Pill";
 
 /**
  * Brief case-study entry for index / home list. Links to the detail route.
@@ -42,9 +43,9 @@ export function ProjectPreview({
 
         <div className="min-w-0">
           <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="rounded-full border border-accent/30 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-accent">
+            <Pill variant="accent" size="label" shape="round">
               {project.kind}
-            </span>
+            </Pill>
             <span className="font-mono text-xs text-muted">{project.year}</span>
           </div>
           <h3 className="text-2xl font-semibold tracking-tight text-text transition-colors sm:text-3xl">
@@ -53,12 +54,9 @@ export function ProjectPreview({
           <p className="mt-1.5 max-w-xl text-muted">{project.tagline}</p>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {project.stack.map((s) => (
-              <span
-                key={s}
-                className="rounded border border-border bg-surface/50 px-2 py-0.5 font-mono text-[11px] text-muted"
-              >
+              <Pill key={s} size="xs">
                 {s}
-              </span>
+              </Pill>
             ))}
           </div>
         </div>
