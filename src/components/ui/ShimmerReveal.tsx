@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion, useInView } from "framer-motion";
+import { useLocation, useNavigationType } from "react-router-dom";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 interface ShimmerRevealProps {
@@ -14,7 +15,8 @@ interface ShimmerRevealProps {
 /**
  * Shows a shimmer skeleton when the block first scrolls into view, then
  * cross-fades to the real content. Skips straight to content under
- * reduced-motion. The skeleton mirrors the content shape to avoid layout jump.
+ * reduced-motion, and on Back/Forward so the restored scroll position doesn't
+ * shift when the skeleton swaps out. The skeleton mirrors the content shape to avoid layout jump.
  */
 export function ShimmerReveal({
   skeleton,
@@ -25,7 +27,10 @@ export function ShimmerReveal({
   const reduced = usePrefersReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10% 0px -10% 0px" });
-  const [loaded, setLoaded] = useState(reduced);
+  // The first page load is also a "POP", but with the key "default".
+  const isFirstEntry = useLocation().key === "default";
+  const isReturning = useNavigationType() === "POP" && !isFirstEntry;
+  const [loaded, setLoaded] = useState(reduced || isReturning);
 
   useEffect(() => {
     if (reduced || !inView) return;

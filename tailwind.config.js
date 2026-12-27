@@ -55,13 +55,18 @@ export default {
           from: { opacity: "0", transform: "translateY(12px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        glow: {
+          "0%, 100%": { opacity: "0.35" },
+          "50%": { opacity: "1" },
+        },
         "pulse-dot": {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0.35" },
         },
       },
       animation: {
-        marquee: "marquee 40s linear infinite",
+        marquee: "marquee 75s linear infinite",
+        glow: "glow 4s ease-in-out infinite",
         "pulse-dot": "pulse-dot 2.4s ease-in-out infinite",
       },
     },

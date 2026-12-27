@@ -1,38 +1,47 @@
+import type { ComponentType } from "react";
 import { motion } from "framer-motion";
 import {
-    Github,
-    Linkedin,
     Mail,
     ArrowUpRight,
     Code2,
     Brain,
     Code,
-    FileCode,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { profile, resumeHref } from "@/data/profile";
 import { Section } from "@/components/layout/Section";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import {
+    CodePenIcon,
+    GitHubIcon,
+    EmailIcon,
+    LinkedInIcon,
+    MediumIcon,
+    type BrandIconProps,
+} from "@/components/ui/BrandIcons";
 import { fadeUp, viewportOnce } from "@/lib/motion";
 
-const iconFor: Record<string, LucideIcon> = {
-    GitHub: Github,
-    LinkedIn: Linkedin,
-    Email: Mail,
+const iconFor: Record<
+    string,
+    ComponentType<BrandIconProps>
+> = {
+    GitHub: GitHubIcon,
+    LinkedIn: LinkedInIcon,
+    Email: EmailIcon,
     LeetCode: Brain,
     GeeksForGeeks: Code,
     Hackerrank: Code2,
-    CodePen: FileCode,
+    CodePen: CodePenIcon,
+    Medium: MediumIcon,
 };
 
 export function Contact() {
     return (
         <Section
             id="contact"
-            index="07"
+            index="08"
             label="Contact"
             watermark="CONTACT"
-            watermarkDirection="left"
+            watermarkDirection="right"
             glyph="wave"
             glyphCorner="tl"
         >
@@ -55,9 +64,10 @@ export function Contact() {
                 transition={{ delay: 0.1 }}
                 className="mt-6 max-w-xl text-lead text-muted"
             >
-                Open to conversations about frontend architecture, performance,
-                and building thoughtful products. The fastest way to reach me is
-                email.
+                Need an engineer who cares about the architecture as much as the
+                experience? Let's talk about your product, your platform, or the
+                problem nobody has cracked yet. Email is the fastest way to
+                reach me.
             </motion.p>
 
             <motion.div
@@ -95,7 +105,7 @@ export function Contact() {
                     initial="hidden"
                     whileInView="show"
                     viewport={viewportOnce}
-                    className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+                    className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5"
                 >
                     {profile.socials.map((s) => {
                         const Icon = iconFor[s.label] ?? Mail;
@@ -115,7 +125,7 @@ export function Contact() {
                                         : undefined
                                 }
                                 variants={fadeUp}
-                                className="group flex items-center gap-3 rounded-xl border border-border bg-surface/40 px-4 py-3 transition-colors duration-300 hover:border-accent/40 hover:bg-surface"
+                                className="group relative flex items-center gap-3 rounded-xl border border-border bg-surface/40 px-4 py-3 transition-colors duration-300 hover:border-accent/40 hover:bg-surface sm:last:odd:col-span-2 lg:flex-col lg:items-start lg:gap-4 lg:py-4 lg:last:odd:col-span-1"
                             >
                                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-border bg-bg text-muted transition-colors duration-300 group-hover:border-accent/40 group-hover:text-accent">
                                     <Icon
@@ -123,7 +133,7 @@ export function Contact() {
                                         strokeWidth={1.75}
                                     />
                                 </span>
-                                <span className="min-w-0 flex-1">
+                                <span className="min-w-0 flex-1 lg:w-full">
                                     <span className="block text-sm font-medium text-text">
                                         {s.label}
                                     </span>
@@ -131,7 +141,7 @@ export function Contact() {
                                         {s.handle}
                                     </span>
                                 </span>
-                                <ArrowUpRight className="h-4 w-4 shrink-0 text-muted/50 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+                                <ArrowUpRight className="h-4 w-4 shrink-0 text-muted/50 lg:absolute lg:right-4 lg:top-4 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
                             </motion.a>
                         );
                     })}

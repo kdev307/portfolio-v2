@@ -17,7 +17,7 @@ interface LandingProps {
   onOpenPalette: () => void;
 }
 
-const headlineWords = profile.headline.replace(".", "").split(" ");
+const headlineLines = profile.headline.map((line) => line.split(" "));
 
 export function Landing({ onOpenPalette }: LandingProps) {
   const reduced = usePrefersReducedMotion();
@@ -111,28 +111,31 @@ export function Landing({ onOpenPalette }: LandingProps) {
         </motion.div>
 
         {/* headline — word-by-word reveal */}
-        <h1 className="max-w-4xl text-balance text-display font-semibold tracking-tightest">
-          {headlineWords.map((word, i) => (
-            <span key={i} className="inline-block overflow-hidden align-baseline">
-              <motion.span
-                custom={i}
-                variants={lineReveal}
-                initial="hidden"
-                animate="show"
-                className="mr-[0.22em] inline-block"
-              >
-                {word}
-              </motion.span>
+        {/* sized so the longest line fits on one row at every width */}
+        <h1 className="whitespace-nowrap text-[clamp(1.6rem,8.6vw,5.75rem)] font-semibold leading-[1.08] tracking-tightest">
+          {headlineLines.map((words, line) => (
+            <span key={line} className="block">
+              {words.map((word, i) => (
+                <span
+                  key={word}
+                  className="-mb-[0.16em] mr-[0.22em] inline-block overflow-hidden pb-[0.16em] align-bottom last:mr-0"
+                >
+                  <motion.span
+                    custom={line * 2 + i}
+                    variants={lineReveal}
+                    initial="hidden"
+                    animate="show"
+                    className="inline-block"
+                  >
+                    {word.replace(".", "")}
+                    {word.endsWith(".") && (
+                      <span className="text-accent">.</span>
+                    )}
+                  </motion.span>
+                </span>
+              ))}
             </span>
           ))}
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: headlineWords.length * 0.06 + 0.1 }}
-            className="text-accent"
-          >
-            .
-          </motion.span>
         </h1>
 
         {/* subhead */}
@@ -143,6 +146,9 @@ export function Landing({ onOpenPalette }: LandingProps) {
           className="mt-8 max-w-xl text-balance text-lead text-muted"
         >
           {profile.subhead}
+          <span className="mt-4 block font-mono text-sm text-accent">
+            {profile.tagline}
+          </span>
         </motion.p>
 
         {/* status + actions */}

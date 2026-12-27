@@ -25,6 +25,7 @@ Requires **Node 18+** (Vite 5). If `npm run dev` throws `crypto.getRandomValues 
 ```bash
 npm install
 npm run dev      # dev server
+npm run articles # sync Medium articles (also runs before every build)
 npm run build    # typecheck + production build → dist/
 npm run preview  # serve the production build
 ```
@@ -36,6 +37,7 @@ npm run preview  # serve the production build
 | `/`          | Home — single-scroll story (Landing → Contact) |
 | `/work`      | All case studies (index)                       |
 | `/work/:id`  | Full case-study article (`connect-4`, `woody`) |
+| `/articles`  | All Medium articles (synced at build time)     |
 | `/notes`     | All engineering notes (index)                  |
 | `/notes/:id` | Full note                                      |
 
@@ -53,6 +55,8 @@ src/
 ├── data/                # Single source of truth for content
 │   ├── profile.ts
 │   ├── projects.ts
+│   ├── articles.ts      # Articles + optional extras
+│   ├── articles.json    # Synced from Medium — don't edit by hand
 │   ├── notes.ts
 │   └── exploring.ts
 │

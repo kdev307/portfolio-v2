@@ -5,6 +5,7 @@ import {
   Briefcase,
   Layers,
   FileText,
+  Newspaper,
   Compass,
   Award,
   AtSign,
@@ -16,6 +17,7 @@ import {
 } from "lucide-react";
 import { profile, resumeHref } from "@/data/profile";
 import { visibleProjects as projects } from "@/data/projects";
+import { articles } from "@/data/articles";
 import { notes } from "@/data/notes";
 
 export interface CommandItem {
@@ -40,9 +42,10 @@ export function buildCommands(opts: {
     { id: "go-think", title: "How I Think", group: "Navigate", icon: Brain, keywords: "about principles philosophy", run: nav("how-i-think") },
     { id: "go-exp", title: "Experience", group: "Navigate", icon: Briefcase, keywords: "work auriga job role", run: nav("experience") },
     { id: "go-cases", title: "Case Studies", group: "Navigate", icon: Layers, keywords: "projects work built", run: nav("case-studies") },
-    { id: "go-notes", title: "Engineering Notes", group: "Navigate", icon: FileText, keywords: "writing blog docs", run: nav("notes") },
+    { id: "go-articles", title: "Articles", group: "Navigate", icon: Newspaper, keywords: "writing blog medium posts", run: nav("articles") },
+    { id: "go-notes", title: "Engineering Notes", group: "Navigate", icon: FileText, keywords: "engineering learnings lessons docs", run: nav("notes") },
     { id: "go-explore", title: "Currently Exploring", group: "Navigate", icon: Compass, keywords: "learning roadmap interests", run: nav("exploring") },
-    { id: "go-achieve", title: "Beyond the Code", group: "Navigate", icon: Award, keywords: "achievements hackathons speaking", run: nav("achievements") },
+    { id: "go-achieve", title: "Beyond the Code", group: "Navigate", icon: Award, keywords: "achievements awards hackathons speaking education", run: nav("achievements") },
     { id: "go-contact", title: "Contact", group: "Navigate", icon: AtSign, keywords: "reach email social", run: nav("contact") },
   ];
 
@@ -64,6 +67,27 @@ export function buildCommands(opts: {
       icon: Layers,
       keywords: `${p.name} ${p.kind} ${p.stack.join(" ")}`,
       run: () => opts.goTo(`/work/${p.id}`),
+    })),
+  ];
+
+  const articleCommands: CommandItem[] = [
+    {
+      id: "article-all",
+      title: "All articles",
+      hint: "/articles",
+      group: "Articles",
+      icon: Newspaper,
+      keywords: "articles writing blog medium index all",
+      run: () => opts.goTo("/articles"),
+    },
+    ...articles.map((a) => ({
+      id: `article-${a.id}`,
+      title: a.title,
+      hint: "Medium",
+      group: "Articles",
+      icon: Newspaper,
+      keywords: `${a.title} ${a.tags.join(" ")}`,
+      run: () => void window.open(a.url, "_blank", "noopener"),
     })),
   ];
 
@@ -139,6 +163,7 @@ export function buildCommands(opts: {
   return [
     ...sectionCommands,
     ...projectCommands,
+    ...articleCommands,
     ...noteCommands,
     ...actionCommands,
   ];

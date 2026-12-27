@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "articles": "node scripts/fetch-articles.mjs",
+    "prebuild": "npm run articles",
     "build": "tsc --noEmit && vite build",
+    "prebuild:gh": "npm run articles",
     "build:gh": "tsc --noEmit && vite build --base=/portfolio-v2/",
     "preview": "vite preview",
     "predeploy": "npm run build:gh && cp dist/index.html dist/404.html && touch dist/.nojekyll",

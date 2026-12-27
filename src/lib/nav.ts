@@ -4,7 +4,7 @@ import { scrollToSection } from "./sections";
 
 /**
  * Navigate to a home-page section from anywhere. If we're not on "/", route
- * home first and carry the target in router state; Home scrolls on mount.
+ * home first and carry the target in router state for ScrollManager.
  */
 export function useSectionNav() {
   const navigate = useNavigate();

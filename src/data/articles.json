@@ -1,0 +1,53 @@
+[
+  {
+    "id": "d9aa3db5b120",
+    "title": "Published, but still seeing the old page? Find the stale shelf",
+    "url": "https://kdev307.medium.com/published-but-still-seeing-the-old-page-find-the-stale-shelf-d9aa3db5b120",
+    "publishedAt": "2026-11-20T11:08:28.000Z",
+    "readingTime": "7 min",
+    "tags": [
+      "cdn",
+      "software-engineering",
+      "frontend-development",
+      "caching",
+      "adobe-experience-manager"
+    ],
+    "summary": "A book-based mental model of AEM’s layers, plus a debugging order you can reuse. For developers new to Author, Publish, Dispatcher and a CDN. We updated one section of a page. Every step succeeded: package upload , install , replicate , Dispatcher flush , Akamai invalidation . Yet the old content was still on screen.",
+    "outline": [
+      "The bug",
+      "The cast: A Book’s Journey",
+      "How a page travels",
+      "A new edition ships",
+      "You can’t recall a book from a reader’s shelf, but you can stamp it",
+      "The trap: why purging the CDN alone fails",
+      "Finding the stale shelf",
+      "Where the analogy breaks",
+      "Checklist",
+      "What to remember"
+    ]
+  },
+  {
+    "id": "bd14c54a56bf",
+    "title": "From “Make It Work” to “Make It Adapt”",
+    "url": "https://kdev307.medium.com/from-make-it-work-to-make-it-adapt-bd14c54a56bf",
+    "publishedAt": "2026-10-11T09:25:30.000Z",
+    "readingTime": "5 min",
+    "tags": [
+      "frontend-engineering",
+      "software-engineering",
+      "react",
+      "ui-architecture",
+      "javascript"
+    ],
+    "summary": "Most React developers start in the same place. You create a component, manage some state with useState, write a bit of JSX, and ship a working form. It feels clean. It feels like “proper React.”",
+    "outline": [
+      "Imperative Style",
+      "Declarative Style (Default React)",
+      "Configuration-Driven Style",
+      "Quick Comparison",
+      "Practical Takeaways From the Project",
+      "When to Use What in a React Codebase",
+      "Final Thought"
+    ]
+  }
+]

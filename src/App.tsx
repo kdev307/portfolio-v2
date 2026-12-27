@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 
 import { Header } from "@/components/layout/Header";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
@@ -16,6 +16,7 @@ import { useSectionNav } from "@/lib/nav";
 import { Home } from "@/pages/Home";
 import { WorkIndex } from "@/pages/WorkIndex";
 import { WorkDetail } from "@/pages/WorkDetail";
+import { ArticlesIndex } from "@/pages/ArticlesIndex";
 import { NotesIndex } from "@/pages/NotesIndex";
 import { NoteDetail } from "@/pages/NoteDetail";
 import { NotFound } from "@/pages/NotFound";
@@ -90,6 +91,12 @@ function Chrome() {
           <Route path="/" element={<Home onOpenPalette={openPalette} />} />
           <Route path="/work" element={<WorkIndex />} />
           <Route path="/work/:id" element={<WorkDetail />} />
+          <Route path="/articles" element={<ArticlesIndex />} />
+          {/* This note became a published article; keep its old link working. */}
+          <Route
+            path="/notes/configuration-driven-development"
+            element={<Navigate to="/articles" replace />}
+          />
           <Route path="/notes" element={<NotesIndex />} />
           <Route path="/notes/:id" element={<NoteDetail />} />
           <Route path="*" element={<NotFound />} />

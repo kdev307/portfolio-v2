@@ -18,11 +18,11 @@ export function Exploring() {
     return (
         <Section
             id="exploring"
-            index="05"
+            index="06"
             label="Currently Exploring"
             title="The roadmap in my head, right now."
             watermark="EXPLORE"
-            watermarkDirection="left"
+            watermarkDirection="right"
             glyph="wave"
             glyphCorner="tl"
         >

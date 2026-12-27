@@ -15,6 +15,7 @@ export function NotesIndex() {
     <main className="relative z-10 mx-auto min-h-svh w-full max-w-content px-6 pb-32 pt-28 sm:px-8 md:pt-32">
       <Link
         to="/"
+        state={{ scrollTo: "notes" }}
         className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-text"
       >
         <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
@@ -32,8 +33,8 @@ export function NotesIndex() {
           Notes to my future self.
         </h1>
         <p className="mt-5 max-w-xl text-lead text-muted">
-          Short, opinionated write-ups on the systems I work with. Written to be
-          reread, not just read once.
+          A record of where I started and what the work has taught me since.
+          Short, personal, and written to be reread.
         </p>
       </motion.header>
 

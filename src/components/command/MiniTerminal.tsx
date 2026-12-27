@@ -38,12 +38,13 @@ function runCommand(raw: string): {
                 lines: [
                     `${profile.name} — ${profile.role} @ ${profile.company}`,
                     profile.subhead,
+                    profile.tagline,
                 ],
             };
         case "projects":
             return {
                 lines: [
-                    ...projects.map((p) => `  ${p.name.padEnd(12)} ${p.kind}`),
+                    ...projects.map((p) => `  ${p.name.padEnd(16)} ${p.kind}`),
                     "↳ opening case studies…",
                 ],
                 nav: "case-studies",
@@ -81,8 +82,15 @@ export function MiniTerminal() {
             },
             {
                 type: "system",
-                text: "try: whoami · projects · experience · learning",
+                text: "try: projects · experience · resume",
             },
+            // Open with two answered commands so the shell isn't empty.
+            ...["whoami", "learning"].flatMap((command): Line[] => [
+                { type: "input", text: command },
+                ...runCommand(command).lines.map(
+                    (text): Line => ({ type: "output", text }),
+                ),
+            ]),
         ],
         [],
     );
@@ -170,7 +178,7 @@ export function MiniTerminal() {
 
                 <div
                     ref={scrollRef}
-                    className="h-64 overflow-y-auto p-4 leading-relaxed"
+                    className="h-64 overflow-y-auto p-4 leading-relaxed lg:h-[22.5rem]"
                 >
                     {lines.map((line, i) => {
                         if (line.type === "input") {

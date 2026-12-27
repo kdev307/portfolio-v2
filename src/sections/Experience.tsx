@@ -10,7 +10,7 @@ export function Experience() {
             id="experience"
             index="02"
             label="Experience"
-            title="Where I'm building right now."
+            title="Trusted with enterprise-scale platforms."
             watermark="BUILD"
             watermarkDirection="right"
             glyph="orbit"

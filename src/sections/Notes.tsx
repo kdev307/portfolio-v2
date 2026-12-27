@@ -14,17 +14,17 @@ export function Notes() {
     return (
         <Section
             id="notes"
-            index="04"
+            index="05"
             label="Engineering Notes"
-            title="Things I've worked out by writing them down."
+            title="Writing down what the work has taught me so far."
             watermark="NOTES"
-            watermarkDirection="right"
+            watermarkDirection="left"
             glyph="orbit"
             glyphCorner="tr"
         >
             <p className="-mt-6 mb-10 max-w-2xl leading-relaxed text-muted">
-                Written like internal documentation — short, opinionated, meant
-                to be reread.
+                A personal log, not a blog: the lessons that changed how I build,
+                kept as a reminder of where I started.
             </p>
 
             <ShimmerReveal

@@ -5,31 +5,9 @@ export interface Note {
   readingTime: string;
   summary: string;
   takeaways: string[];
-  /**
-   * If this note was published as a LinkedIn post, the URL to it. When present,
-   * the UI shows a "read the full note on LinkedIn" CTA on the detail page and a
-   * small LinkedIn marker in the list.
-   */
-  linkedinUrl?: string;
 }
 
 export const notes: Note[] = [
-  {
-    id: "configuration-driven-development",
-    title: "Imperative, Declarative, and Configuration-Driven UI",
-    category: "UI Architecture",
-    readingTime: "6 min",
-    summary:
-      "React gives you more than one way to build a UI. Three approaches are worth distinguishing: imperative (describe the steps), declarative (describe the target state), and configuration-driven (represent the structure as data and let a renderer interpret it). They aren't competing — each fits a different level of abstraction — and configuration-driven flexibility comes with a trade-off: complexity often moves from component code into the configuration and the renderer rather than disappearing.",
-    takeaways: [
-      "Three ways to build UI: imperative (tell it how), declarative (describe what), and configuration-driven (define the blueprint, let a renderer build it).",
-      "It's less about a 'better' approach and more about choosing the right level of abstraction for the problem.",
-      "More flexibility doesn't always mean less complexity — sometimes the complexity just moves from code into the configuration and the renderer.",
-      "The real question is often not 'how do I make this UI work?' but 'how do I design it so it can adapt when requirements change?'",
-    ],
-    linkedinUrl:
-      "https://www.linkedin.com/posts/kdev307_from-make-it-work-to-make-it-adapt-activity-7500428498214465536-s4Fw",
-  },
   {
     id: "architecture-docs-pay-forward",
     title: "Architecture and Docs Are Slow Up Front, and Worth It",

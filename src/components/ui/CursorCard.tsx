@@ -59,7 +59,7 @@ export function CursorCard({
             "radial-gradient(240px circle at var(--mx) var(--my), var(--glow), transparent 65%)",
         }}
       />
-      <div className="relative">{children}</div>
+      <div className="relative h-full">{children}</div>
     </Tag>
   );
 }

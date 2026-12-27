@@ -23,7 +23,7 @@ export function HowIThink() {
             glyph="arc"
             glyphCorner="tr"
         >
-            <div className="grid gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+            <div className="grid gap-16 lg:grid-cols-2 lg:gap-16">
                 {/* principles */}
                 <motion.ol
                     variants={{
@@ -32,7 +32,7 @@ export function HowIThink() {
                     initial="hidden"
                     whileInView="show"
                     viewport={viewportOnce}
-                    className="space-y-10"
+                    className="space-y-9"
                 >
                     {principles.map((p, i) => (
                         <motion.li
@@ -66,7 +66,7 @@ export function HowIThink() {
                     </p>
                     <MiniTerminal />
                     <p className="mt-4 font-mono text-xs text-muted/60">
-                        hint: try <span className="text-muted">whoami</span> or{" "}
+                        hint: try <span className="text-muted">experience</span> or{" "}
                         <span className="text-muted">projects</span>
                     </p>
                 </Reveal>

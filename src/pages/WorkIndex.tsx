@@ -19,6 +19,7 @@ export function WorkIndex() {
             <main className="relative z-10 mx-auto min-h-svh w-full max-w-content px-6 pb-32 pt-28 sm:px-8 md:pt-32">
                 <Link
                     to="/"
+                    state={{ scrollTo: "case-studies" }}
                     className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-text"
                 >
                     <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />

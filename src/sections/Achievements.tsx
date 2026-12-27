@@ -9,11 +9,11 @@ export function Achievements() {
     return (
         <Section
             id="achievements"
-            index="06"
+            index="07"
             label="Beyond the Code"
-            title="What I do around the work."
+            title="Awards, teaching, and a habit of learning."
             watermark="BEYOND"
-            watermarkDirection="right"
+            watermarkDirection="left"
             glyph="arc"
             glyphCorner="tr"
         >

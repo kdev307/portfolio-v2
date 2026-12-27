@@ -1,18 +1,24 @@
+import type { ComponentType } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   X,
   Search,
   ArrowUpRight,
-  Github,
-  Linkedin,
-  Mail,
   Layers,
   FileText,
+  Newspaper,
   Globe,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
+import {
+  CodePenIcon,
+  GitHubIcon,
+  EmailIcon,
+  LinkedInIcon,
+  MediumIcon,
+  type BrandIconProps,
+} from "@/components/ui/BrandIcons";
 import { sections } from "@/lib/sections";
 import { useSectionNav } from "@/lib/nav";
 import { profile, resumeHref } from "@/data/profile";
@@ -23,10 +29,15 @@ interface MobileSidebarProps {
   onOpenPalette: () => void;
 }
 
-const socialIcon: Record<string, LucideIcon> = {
-  GitHub: Github,
-  LinkedIn: Linkedin,
-  Email: Mail,
+const socialIcon: Record<
+  string,
+  ComponentType<BrandIconProps>
+> = {
+  GitHub: GitHubIcon,
+  LinkedIn: LinkedInIcon,
+  CodePen: CodePenIcon,
+  Medium: MediumIcon,
+  Email: EmailIcon,
 };
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -136,6 +147,17 @@ export function MobileSidebar({
                     strokeWidth={1.75}
                   />
                   All case studies
+                </Link>
+                <Link
+                  to="/articles"
+                  onClick={onClose}
+                  className="group flex items-center gap-3 rounded-lg px-2 py-2.5 text-[15px] text-muted transition-colors hover:bg-white/5 hover:text-text"
+                >
+                  <Newspaper
+                    className="h-[18px] w-[18px] text-muted/70 group-hover:text-accent"
+                    strokeWidth={1.75}
+                  />
+                  All articles
                 </Link>
                 <Link
                   to="/notes"
